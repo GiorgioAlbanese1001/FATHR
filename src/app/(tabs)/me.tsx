@@ -12,7 +12,7 @@ export default function Me() {
   const invite = () =>
     Share.share({
       message:
-        "I found an app for dads to meet other dads nearby: playdates, nights out, and people who get it. I think you'd like it. Join me on FATHR (beta): https://fathr.app" /* placeholder link until the beta invite link exists */,
+        "I found an app for dads to meet other dads nearby: playdates, nights out, and people who get it. I think you'd like it. Join me on Brthr (beta): https://brthr.app" /* placeholder link until the beta invite link exists */,
     });
 
   return (
@@ -60,7 +60,7 @@ export default function Me() {
           confirm('Delete your account?', 'This removes your profile, meetups and chats. It cannot be undone.', 'Delete', deleteAccount)
         }
       />
-      <Text style={[s.muted, { textAlign: 'center', marginTop: space.lg, fontSize: 12 }]}>FATHR beta 0.1</Text>
+      <Text style={[s.muted, { textAlign: 'center', marginTop: space.lg, fontSize: 12 }]}>Brthr beta 0.1</Text>
     </ScrollView>
   );
 }
