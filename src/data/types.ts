@@ -8,6 +8,7 @@ export type Dad = {
   interests: string[];
   lookingFor: string[];
   bio: string;
+  photos: string[];
   sample?: boolean;
 };
 

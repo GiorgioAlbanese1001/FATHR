@@ -40,7 +40,7 @@ export default function DadsNearby() {
       renderItem={({ item: { dad, miles } }) => (
         <Pressable onPress={() => router.push(`/dad/${dad.id}`)}>
           <Card style={{ flexDirection: 'row' }}>
-            <Avatar name={dad.name} />
+            <Avatar name={dad.name} photo={dad.photos?.[0]} />
             <View style={{ flex: 1, marginLeft: space.md }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Text style={s.h2}>{dad.name}</Text>

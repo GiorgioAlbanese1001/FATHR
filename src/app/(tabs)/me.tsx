@@ -6,7 +6,7 @@ import { useStore } from '../../data/store';
 import { space } from '../../theme';
 
 export default function Me() {
-  const { me, blockedIds, dadById, unblock, deleteAccount } = useStore();
+  const { me, blockedIds, dadById, unblock, deleteAccount, signOut, mode } = useStore();
   if (!me) return null;
 
   const invite = () =>
@@ -18,7 +18,7 @@ export default function Me() {
   return (
     <ScrollView style={s.screen} contentContainerStyle={s.pad}>
       <Card style={{ alignItems: 'center' }}>
-        <Avatar name={me.name} size={72} />
+        <Avatar name={me.name} photo={me.photos?.[0]} size={72} />
         <Text style={[s.h1, { marginTop: space.md }]}>{me.name}</Text>
         <Text style={s.muted}>
           {me.neighborhood} · kids {me.kids.join(', ')}
@@ -52,6 +52,7 @@ export default function Me() {
         </Card>
       )}
 
+      {mode === 'supabase' && <Button title="Sign out" kind="secondary" onPress={signOut} />}
       <Button
         title="Delete my account"
         kind="danger"

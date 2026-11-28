@@ -3,11 +3,11 @@ import { FlatList, Pressable, Text, View } from 'react-native';
 import { formatWhen } from '../../components/confirm';
 import { Button, Card, Empty, s } from '../../components/ui';
 import { milesBetween } from '../../data/places';
-import { ME_ID, useStore } from '../../data/store';
+import { useStore } from '../../data/store';
 import { colors, space } from '../../theme';
 
 export default function Meetups() {
-  const { meetups, me, blockedIds, dadById } = useStore();
+  const { meetups, me, blockedIds, dadById, myId: ME_ID } = useStore();
   const upcoming = meetups
     .filter((m) => new Date(m.when).getTime() > Date.now() - 3 * 3600 * 1000)
     .filter((m) => !blockedIds.includes(m.hostId))

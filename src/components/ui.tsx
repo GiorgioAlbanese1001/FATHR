@@ -1,8 +1,10 @@
+import { Image } from 'expo-image';
 import React from 'react';
 import { Pressable, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
 import { colors, radius, space } from '../theme';
 
-export function Avatar({ name, size = 48 }: { name: string; size?: number }) {
+export function Avatar({ name, photo, size = 48 }: { name: string; photo?: string; size?: number }) {
+  if (photo) return <Image source={{ uri: photo }} style={{ width: size, height: size, borderRadius: size / 2 }} contentFit="cover" />;
   const palette = ['#1E4D5C', '#E0803A', '#5B7F4A', '#7A4E8C', '#A33E3E', '#3E6AA3'];
   const bg = palette[(name.charCodeAt(0) || 0) % palette.length];
   return (

@@ -4,9 +4,9 @@ import { StoreProvider, useStore } from '../data/store';
 import { colors } from '../theme';
 
 function RootStack() {
-  const { ready, me } = useStore();
+  const { ready, me, signedIn, mode } = useStore();
   if (!ready) return null;
-  const signedUp = !!me;
+  const signedUp = signedIn && !!me;
   return (
     <Stack
       screenOptions={{
@@ -17,9 +17,14 @@ function RootStack() {
         headerBackTitle: 'Back',
       }}
     >
-      <Stack.Protected guard={!signedUp}>
+      <Stack.Protected guard={!me && (mode === 'local' || !signedIn)}>
         <Stack.Screen name="welcome" options={{ headerShown: false }} />
-        <Stack.Screen name="onboarding" options={{ title: 'Create your profile' }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="sign-in" options={{ title: 'Sign in' }} />
+      </Stack.Protected>
+      <Stack.Protected guard={signedIn && !me}>
+        <Stack.Screen name="onboarding" options={{ title: 'Create your profile', headerBackVisible: mode === 'local' }} />
       </Stack.Protected>
       <Stack.Protected guard={signedUp}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

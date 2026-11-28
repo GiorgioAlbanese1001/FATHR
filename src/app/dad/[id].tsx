@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
@@ -22,7 +23,7 @@ export default function DadProfile() {
     <ScrollView style={s.screen} contentContainerStyle={s.pad}>
       <Stack.Screen options={{ title: dad.name }} />
       <Card style={{ alignItems: 'center' }}>
-        <Avatar name={dad.name} size={84} />
+        <Avatar name={dad.name} photo={dad.photos?.[0]} size={84} />
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: space.md }}>
           <Text style={s.h1}>{dad.name}</Text>
           {dad.sample && <SampleTag />}
@@ -33,6 +34,14 @@ export default function DadProfile() {
         </Text>
         <Text style={[s.body, { marginTop: space.md, textAlign: 'center' }]}>{dad.bio}</Text>
       </Card>
+
+      {(dad.photos?.length ?? 0) > 1 && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: space.md }}>
+          {dad.photos.map((p) => (
+            <Image key={p} source={{ uri: p }} style={{ width: 200, height: 250, borderRadius: 12, marginRight: space.sm }} contentFit="cover" />
+          ))}
+        </ScrollView>
+      )}
 
       <Card>
         <Label>Kids</Label>
@@ -57,7 +66,7 @@ export default function DadProfile() {
         </ChipRow>
       </Card>
 
-      <Button title={`Message ${dad.name}`} onPress={() => router.push(`/chat/${openDirectChat(dad.id)}`)} />
+      <Button title={`Message ${dad.name}`} onPress={async () => router.push(`/chat/${await openDirectChat(dad.id)}`)} />
 
       {reporting ? (
         <Card style={{ marginTop: space.lg }}>

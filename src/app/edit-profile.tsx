@@ -8,8 +8,8 @@ export default function EditProfile() {
     <ProfileForm
       initial={me}
       submitLabel="Save"
-      onSubmit={(p) => {
-        saveProfile(p);
+      onSubmit={async (p) => {
+        await saveProfile(p);
         router.back();
       }}
     />

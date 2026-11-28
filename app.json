@@ -28,7 +28,15 @@
       "bundler": "metro"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FATHR uses your photos so you can add pictures to your profile.",
+          "cameraPermission": "FATHR uses your camera so you can take a profile picture."
+        }
+      ]
     ],
     "scheme": "fathr"
   }

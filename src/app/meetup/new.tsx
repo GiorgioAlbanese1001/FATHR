@@ -27,10 +27,10 @@ export default function NewMeetup() {
 
   const ok = title.trim() && place.trim() && neighborhood && hour !== null;
 
-  const save = () => {
+  const save = async () => {
     const d = new Date(DAYS[day].date);
     d.setHours(hour!, 0, 0, 0);
-    const id = createMeetup({ title: title.trim(), place: place.trim(), description: description.trim(), neighborhood, when: d.toISOString(), kidFriendly });
+    const id = await createMeetup({ title: title.trim(), place: place.trim(), description: description.trim(), neighborhood, when: d.toISOString(), kidFriendly });
     router.replace(`/meetup/${id}`);
   };
 

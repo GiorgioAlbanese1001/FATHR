@@ -2,9 +2,11 @@ import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, s } from '../components/ui';
+import { useStore } from '../data/store';
 import { colors, space } from '../theme';
 
 export default function Welcome() {
+  const { signedIn } = useStore();
   return (
     <SafeAreaView style={[s.screen, { justifyContent: 'space-between', padding: space.xl }]}>
       <View style={{ marginTop: 80 }}>
@@ -18,7 +20,7 @@ export default function Welcome() {
         </Text>
       </View>
       <View>
-        <Button title="Get started" onPress={() => router.push('/onboarding')} />
+        <Button title="Get started" onPress={() => router.push(signedIn ? '/onboarding' : '/sign-in')} />
         <Text style={[s.muted, { textAlign: 'center', marginTop: space.lg, fontSize: 12 }]}>
           Beta version. Thanks for helping us test.
         </Text>

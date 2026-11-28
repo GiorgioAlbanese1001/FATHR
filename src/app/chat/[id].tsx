@@ -3,12 +3,12 @@ import { useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { useChatTitle } from '../../components/chatTitle';
 import { Empty, s } from '../../components/ui';
-import { ME_ID, useStore } from '../../data/store';
+import { useStore } from '../../data/store';
 import { colors, radius, space } from '../../theme';
 
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { chats, sendMessage, dadById } = useStore();
+  const { chats, sendMessage, dadById, myId: ME_ID } = useStore();
   const title = useChatTitle();
   const [text, setText] = useState('');
   const listRef = useRef<FlatList>(null);

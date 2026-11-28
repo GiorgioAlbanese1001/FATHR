@@ -2,12 +2,12 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { formatWhen } from '../../components/confirm';
 import { Avatar, Button, Card, Empty, Label, s } from '../../components/ui';
-import { ME_ID, useStore } from '../../data/store';
+import { useStore } from '../../data/store';
 import { colors, space } from '../../theme';
 
 export default function MeetupDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { meetups, chats, dadById, toggleJoin } = useStore();
+  const { meetups, chats, dadById, toggleJoin, myId: ME_ID } = useStore();
   const m = meetups.find((x) => x.id === id);
   if (!m) return <Empty text="This meetup isn't available anymore." />;
   const going = m.attendeeIds.includes(ME_ID);
@@ -38,7 +38,7 @@ export default function MeetupDetail() {
               onPress={() => router.push(`/dad/${aid}`)}
               style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6 }}
             >
-              <Avatar name={d.name} size={32} />
+              <Avatar name={d.name} photo={d.photos?.[0]} size={32} />
               <Text style={[s.body, { marginLeft: space.md }]}>
                 {aid === ME_ID ? 'You' : d.name}
                 {aid === m.hostId ? ' (host)' : ''}

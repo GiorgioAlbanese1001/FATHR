@@ -11,6 +11,7 @@ export const SEED_DADS: Dad[] = [
     interests: ['Coffee', 'Hiking', 'Music'],
     lookingFor: ['Weekend playdates', 'Someone to talk to'],
     bio: 'First-time dad to a 4 month old. Running on cold brew. Would love a stroller walk crew.',
+    photos: [],
     sample: true,
   },
   {
@@ -21,6 +22,7 @@ export const SEED_DADS: Dad[] = [
     interests: ['BBQ', 'Dodgers', 'Craft beer'],
     lookingFor: ['A dads night out', 'A regular dads group'],
     bio: 'Two kids under 5. I make a mean brisket. Looking for dads to catch a game with.',
+    photos: [],
     sample: true,
   },
   {
@@ -31,6 +33,7 @@ export const SEED_DADS: Dad[] = [
     interests: ['Running', 'Cooking', 'Gaming'],
     lookingFor: ['Advice from experienced dads', 'Workout buddy'],
     bio: 'Baby girl due in March. Equal parts excited and terrified. Tell me what to buy.',
+    photos: [],
     sample: true,
   },
   {
@@ -41,6 +44,7 @@ export const SEED_DADS: Dad[] = [
     interests: ['Surfing', 'Beach', 'Basketball'],
     lookingFor: ['Weekend playdates', 'Workout buddy'],
     bio: 'Dad of two, beach every Saturday morning. Kids welcome, coffee required.',
+    photos: [],
     sample: true,
   },
   {
@@ -51,6 +55,7 @@ export const SEED_DADS: Dad[] = [
     interests: ['Cycling', 'Soccer', 'Movies'],
     lookingFor: ['A regular dads group', 'Someone to talk to'],
     bio: 'Stay-at-home dad. Most of my friends drifted after the baby. Trying to fix that.',
+    photos: [],
     sample: true,
   },
   {
@@ -61,6 +66,7 @@ export const SEED_DADS: Dad[] = [
     interests: ['Golf', 'Poker', 'Lakers'],
     lookingFor: ['A dads night out'],
     bio: 'Just had our second. Monthly poker night needs new players.',
+    photos: [],
     sample: true,
   },
   {
@@ -71,6 +77,7 @@ export const SEED_DADS: Dad[] = [
     interests: ['Camping', 'Fishing', 'Coffee'],
     lookingFor: ['Advice from experienced dads', 'Weekend playdates'],
     bio: 'New dad, new to LA. Moved from Denver. Know nobody, want to know everybody.',
+    photos: [],
     sample: true,
   },
 ];

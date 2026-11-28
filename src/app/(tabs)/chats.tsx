@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { Avatar, Card, Empty, s } from '../../components/ui';
-import { ME_ID, useStore } from '../../data/store';
+import { useStore } from '../../data/store';
 import { useChatTitle } from '../../components/chatTitle';
 import { space } from '../../theme';
 
 export default function Chats() {
-  const { chats, blockedIds } = useStore();
+  const { chats, blockedIds, myId: ME_ID, dadById } = useStore();
   const title = useChatTitle();
   const mine = chats
     .filter((c) => c.memberIds.includes(ME_ID))
@@ -25,10 +25,11 @@ export default function Chats() {
       renderItem={({ item: c }) => {
         const last = c.messages.at(-1);
         const name = title(c);
+        const other = c.kind === 'direct' ? dadById(c.memberIds.find((i) => i !== ME_ID) ?? '') : undefined;
         return (
           <Pressable onPress={() => router.push(`/chat/${c.id}`)}>
             <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Avatar name={name} size={40} />
+              <Avatar name={name} photo={other?.photos?.[0]} size={40} />
               <View style={{ flex: 1, marginLeft: space.md }}>
                 <Text style={s.h2} numberOfLines={1}>
                   {name}
