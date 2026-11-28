@@ -10,7 +10,7 @@ export default function Welcome() {
   return (
     <SafeAreaView style={[s.screen, { justifyContent: 'space-between', padding: space.xl }]}>
       <View style={{ marginTop: 80 }}>
-        <Text style={{ fontSize: 48, fontWeight: '800', color: colors.brand, letterSpacing: 4 }}>FATHR</Text>
+        <Text style={{ fontSize: 48, fontWeight: '800', color: colors.brand, letterSpacing: 4 }}>BRTHR</Text>
         <Text style={{ fontSize: 22, color: colors.ink, marginTop: space.md, lineHeight: 30 }}>
           Find your dad crew in LA.
         </Text>

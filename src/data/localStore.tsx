@@ -17,7 +17,7 @@ type State = {
   reports: Report[];
 };
 
-const KEY = 'fathr-beta-state-v1';
+const KEY = 'brthr-beta-state-v1';
 const ME_ID = 'me';
 const uid = () => Math.random().toString(36).slice(2, 10);
 

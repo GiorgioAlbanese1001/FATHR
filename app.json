@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "FATHR",
-    "slug": "fathr",
+    "name": "Brthr",
+    "slug": "brthr",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "app.fathr.beta",
+      "bundleIdentifier": "app.brthr.beta",
       "config": {
         "usesNonExemptEncryption": false
       }
@@ -21,7 +21,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "app.fathr.beta"
+      "package": "app.brthr.beta"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -33,11 +33,11 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "FATHR uses your photos so you can add pictures to your profile.",
-          "cameraPermission": "FATHR uses your camera so you can take a profile picture."
+          "photosPermission": "Brthr uses your photos so you can add pictures to your profile.",
+          "cameraPermission": "Brthr uses your camera so you can take a profile picture."
         }
       ]
     ],
-    "scheme": "fathr"
+    "scheme": "brthr"
   }
 }

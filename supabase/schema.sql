@@ -1,4 +1,4 @@
--- FATHR beta database. Run once on a fresh Supabase project.
+-- Brthr beta database. Run once on a fresh Supabase project.
 
 create table public.profiles (
   id uuid primary key references auth.users on delete cascade,
