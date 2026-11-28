@@ -53,7 +53,7 @@ export default function SignIn() {
       ) : (
         <>
           <Text style={[s.body, { marginBottom: space.lg }]}>We sent a code to {email.trim()}. Enter it below.</Text>
-          <Field label="Code" value={code} onChangeText={setCode} placeholder="123456" keyboardType="number-pad" autoComplete="one-time-code" maxLength={6} />
+          <Field label="Code" value={code} onChangeText={setCode} placeholder="123456" keyboardType="number-pad" autoComplete="one-time-code" maxLength={8} />
           <Button
             title={busy ? 'Checking...' : 'Continue'}
             disabled={code.length < 6 || busy}
