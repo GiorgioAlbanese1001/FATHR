@@ -165,3 +165,15 @@ create policy "upload own photos" on storage.objects for insert to authenticated
   with check (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "delete own photos" on storage.objects for delete to authenticated
   using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Photos: only pictures, at most 5 MB each.
+update storage.buckets set file_size_limit = 5242880,
+  allowed_mime_types = array['image/jpeg', 'image/png', 'image/heic', 'image/webp']
+  where id = 'photos';
+
+-- Only signed-in dads can call the helper functions.
+revoke execute on function public.is_chat_member(uuid), public.open_direct_chat(uuid),
+  public.delete_my_account() from public, anon;
+revoke execute on function public.on_meetup_created(), public.on_attendee_change() from public, anon, authenticated;
+grant execute on function public.is_chat_member(uuid), public.open_direct_chat(uuid),
+  public.delete_my_account() to authenticated;
